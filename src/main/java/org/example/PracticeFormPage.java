@@ -47,12 +47,19 @@ public class PracticeFormPage {
 
 
     @FindBy(xpath = "//*[@id=\"hobbiesWrapper\"]/div[2]/div[1]/label") private WebElement sports;
+    @FindBy(id = "hobbies-checkbox-1") private WebElement sportsCheckbox;
     @FindBy(xpath = "//*[@id=\"hobbiesWrapper\"]/div[2]/div[2]/label") private WebElement reading;
+    @FindBy(id = "hobbies-checkbox-2") private WebElement readingCheckbox;
     @FindBy(xpath = "//*[@id=\"hobbiesWrapper\"]/div[2]/div[3]/label") private WebElement music;
+    @FindBy(id = "hobbies-checkbox-3") private WebElement musicCheckbox;
     @FindBy(xpath = "//*[@id=\"currentAddress\"]") private WebElement currentAddress;
-    @FindBy(xpath = "//*[@id=\"state\"]/div/div[1]/div[1]") private WebElement selectState;
-    @FindBy(xpath = "//*[@id=\"city\"]/div/div[1]/div[1]") private WebElement selectCity;
+    @FindBy(id = "state") private WebElement stateDropdown;
+    @FindBy(id = "react-select-3-input") private WebElement stateInput;
+    @FindBy(id = "city") private WebElement cityDropdown;
+    @FindBy(id = "react-select-4-input") private WebElement cityInput;
     @FindBy(xpath = "//*[@id=\"submit\"]") private WebElement submitButton;
+    @FindBy(id = "example-modal-sizes-title-lg") private WebElement modalTitle;
+    @FindBy(id = "closeLargeModal") private WebElement closeModalButton;
 
     // Constructor
     public PracticeFormPage(WebDriver driver) {
@@ -150,6 +157,73 @@ public class PracticeFormPage {
         return false;
     }
 
+    public void selectSportsHobby() {
+        if (!sportsCheckbox.isSelected()) {
+            sports.click();
+        }
+    }
+
+    public void selectMusicHobby() {
+        if (!musicCheckbox.isSelected()) {
+            music.click();
+        }
+    }
+
+    public boolean isSportsSelected() {
+        return sportsCheckbox.isSelected();
+    }
+
+    public boolean isMusicSelected() {
+        return musicCheckbox.isSelected();
+    }
+
+    public void enterCurrentAddress(String address) {
+        currentAddress.clear();
+        currentAddress.sendKeys(address);
+    }
+
+    public String getCurrentAddress() {
+        return currentAddress.getAttribute("value");
+    }
+
+    public void selectState(String stateName) {
+        stateDropdown.click(); // Open the dropdown
+        stateInput.sendKeys(stateName);
+        stateInput.sendKeys(Keys.ENTER);
+    }
+
+    public void selectCity(String cityName) {
+        cityDropdown.click(); // Open the dropdown
+        cityInput.sendKeys(cityName);
+        cityInput.sendKeys(Keys.ENTER);
+    }
+
+    public boolean isSubmitButtonVisible(){return wait.until(ExpectedConditions.visibilityOf(submitButton)).isDisplayed();}
+
+    public void clickSubmitButton(){ submitButton.click();}
+
+    public boolean isConfirmationModalDisplayed() {return wait.until(ExpectedConditions.visibilityOf(modalTitle)).isDisplayed();}
+
+    public String getModalTitleText() {return modalTitle.getText(); }
+
+    public void closeModal() {wait.until(ExpectedConditions.elementToBeClickable(closeModalButton)).click();}
+
+    public void closeModalWithJS() {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].click();", closeModalButton);
+    }
+
+    public boolean isFirstNameInvalid() {
+        return !firstName.getAttribute("class").contains("field-error");
+    }
+
+    public boolean isLastNameInvalid() {
+        return !lastName.getAttribute("class").contains("field-error");
+    }
+
+    public boolean isMobileNumberInvalid() {
+        return !userNumber.getAttribute("class").contains("field-error");
+    }
 
 }
 
